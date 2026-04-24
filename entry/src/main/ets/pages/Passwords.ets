@@ -1,8 +1,8 @@
 import PasswordList from '../view/PasswordList'
 
-@Component
+@ComponentV2
 export struct Passwords {
-  @Consume('pathStack') pathStack: NavPathStack;
+  @Consume('pathStack') pathStack: NavPathStack = new NavPathStack();
 
   build() {
     NavDestination() {
@@ -11,6 +11,5 @@ export struct Passwords {
       }
     }
     .hideTitleBar(true)
-    .hideBackButton(true)
   }
 }
