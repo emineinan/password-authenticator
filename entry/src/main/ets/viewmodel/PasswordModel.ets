@@ -1,15 +1,9 @@
-export default class Input {
-  account: string = ''
+export default class Password {
+  id: number;
+  account: string;
 
-  constructor(account: string) {
-    this.account = account
+  constructor(id: number, account: string) {
+    this.id = id;
+    this.account = account;
   }
 }
-
-
-
-
-
-
-
-

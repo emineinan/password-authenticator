@@ -15,6 +15,62 @@
     {
       "name": "start_window_background_image_fit",
       "value": "Cover"
+    },
+    {
+      "name": "welcome",
+      "value": "WELCOME"
+    },
+    {
+      "name": "email_placeholder",
+      "value": "E-mail"
+    },
+    {
+      "name": "password_placeholder",
+      "value": "Password"
+    },
+    {
+      "name": "forgot_password",
+      "value": "FORGOT PASSWORD?"
+    },
+    {
+      "name": "login",
+      "value": "LOG IN"
+    },
+    {
+      "name": "invalid_credentials",
+      "value": "Invalid E-mail or Password"
+    },
+    {
+      "name": "enter_account",
+      "value": "Enter account"
+    },
+    {
+      "name": "add",
+      "value": "Add"
+    },
+    {
+      "name": "remove",
+      "value": "Remove"
+    },
+    {
+      "name": "random_number_label",
+      "value": "Your 6-digit random number:"
+    },
+    {
+      "name": "change_interval_label",
+      "value": "(It changes every 30 seconds)"
+    },
+    {
+      "name": "pet_status_happy",
+      "value": "Pet is Happy!"
+    },
+    {
+      "name": "pet_status_hungry",
+      "value": "Pet is Hungry"
+    },
+    {
+      "name": "pet_status_sleeping",
+      "value": "Pet is Sleeping"
     }
   ]
 }

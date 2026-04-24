@@ -1,43 +1,46 @@
-import Password from '../viewmodel/PasswordModel'
-import { router } from '@kit.ArkUI'
-import { PasswordManager } from '../viewmodel/PasswordManager'
+import { passwordViewModel } from '../viewmodel/PasswordViewModel'
 
-@Component
+@ComponentV2
 export default struct PasswordStack {
-  @State newApp: string = ''
-  @Consume('pathStack') pathStack: NavPathStack;
+  @Local newApp: string = ''
+  @Consume('pathStack') pathStack: NavPathStack = new NavPathStack();
 
-  pushPassword() {
+  async pushPassword() {
     if (this.newApp.trim() !== '') {
-      const newPwd = new Password(this.newApp.trim())
-      PasswordManager.instance().inputList.push(newPwd)
+      await passwordViewModel.addPassword(this.newApp.trim())
       this.newApp = ''
     }
   }
 
-  popPassword() {
-    if (PasswordManager.instance().inputList.length > 0) {
-      PasswordManager.instance().inputList.pop()
-    }
+  async popPassword() {
+    await passwordViewModel.removeLastPassword();
   }
 
   build() {
     Column() {
-      TextInput({ placeholder: 'Enter account', text: this.newApp }).margin(15)
+      TextInput({ placeholder: $r('app.string.enter_account'), text: this.newApp })
+        .width('90%')
+        .margin($r('app.float.margin_medium'))
         .onChange((val: string) => this.newApp = val)
-      Button('Add').margin({ bottom: 15 }).backgroundColor(Color.Red)
-        .onClick(() => {
-          this.pushPassword()
-          this.pathStack.pop()
 
-        }
-        )
-      Button('Remove').backgroundColor(Color.Red)
-        .onClick(() => {
-          this.popPassword()
+      Button($r('app.string.add'), { type: ButtonType.Capsule })
+        .width('80%')
+        .margin({ bottom: $r('app.float.margin_medium') })
+        .backgroundColor($r('app.color.primary_red'))
+        .onClick(async () => {
+          await this.pushPassword()
+          this.pathStack.pop()
+        })
+
+      Button($r('app.string.remove'), { type: ButtonType.Capsule })
+        .width('80%')
+        .backgroundColor($r('app.color.primary_red'))
+        .onClick(async () => {
+          await this.popPassword()
           this.pathStack.pop()
         })
     }
-    .padding(20)
+    .width('100%')
+    .padding($r('app.float.page_padding'))
   }
 }

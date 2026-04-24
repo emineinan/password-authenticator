@@ -1,8 +1,52 @@
 {
   "float": [
     {
-      "name": "page_text_font_size",
-      "value": "50fp"
+      "name": "page_padding",
+      "value": "10vp"
+    },
+    {
+      "name": "margin_small",
+      "value": "5vp"
+    },
+    {
+      "name": "margin_medium",
+      "value": "10vp"
+    },
+    {
+      "name": "margin_large",
+      "value": "15vp"
+    },
+    {
+      "name": "font_size_small",
+      "value": "10fp"
+    },
+    {
+      "name": "font_size_medium",
+      "value": "14fp"
+    },
+    {
+      "name": "font_size_large",
+      "value": "18fp"
+    },
+    {
+      "name": "font_size_xlarge",
+      "value": "24fp"
+    },
+    {
+      "name": "button_height",
+      "value": "40vp"
+    },
+    {
+      "name": "pet_circle_size",
+      "value": "60vp"
+    },
+    {
+      "name": "pet_emoji_size",
+      "value": "40fp"
+    },
+    {
+      "name": "progress_size",
+      "value": "30vp"
     }
   ]
 }

@@ -1,18 +1,18 @@
-import { router, PromptAction } from '@kit.ArkUI';
-import { BusinessError } from '@kit.BasicServicesKit'
+import { PromptAction } from '@kit.ArkUI';
 import { AddPassword } from './AddPassword';
 import { Passwords } from './Passwords';
+import { SecurityPet } from '../view/SecurityPet';
 
 @Entry
-@Component
+@ComponentV2
 struct Index {
   private uiContext: UIContext = this.getUIContext()
   private promptAction: PromptAction = this.uiContext.getPromptAction()
-  @State email: string = '';
-  @State input: string = ''
+  @Local email: string = '';
+  @Local input: string = ''
   private correctEmail: string = '';
   private correctInput: string = '';
-  @Provide('pathStack') pathStack: NavPathStack = new NavPathStack()
+  @Provider('pathStack') pathStack: NavPathStack = new NavPathStack()
 
   @Builder
   PageMap(name: string) {
@@ -25,73 +25,71 @@ struct Index {
 
   build() {
     Navigation(this.pathStack) {
-      Flex({ wrap: FlexWrap.Wrap, alignItems: ItemAlign.Center, justifyContent: FlexAlign.SpaceEvenly }) {
+      Scroll() {
+        Column() {
+          SecurityPet()
 
-        Text('WELCOME')
-          .width('35%')
-          .textAlign(TextAlign.Start)
-          .fontWeight(FontWeight.Bolder)
+          Text($r('app.string.welcome'))
+            .fontSize($r('app.float.font_size_large'))
+            .fontWeight(FontWeight.Bolder)
+            .margin({ bottom: $r('app.float.margin_medium') })
 
-        TextInput({ placeholder: 'E-mail' })
-          .width('80%')
-          .margin(10)
-          .type(InputType.Email)
-          .onChange((email) => {
-            this.email = email
-          })
+          TextInput({ placeholder: $r('app.string.email_placeholder') })
+            .width('90%')
+            .type(InputType.Email)
+            .onChange((email) => {
+              this.email = email
+            })
 
-        TextInput({ placeholder: 'Password' })
-          .width('80%')
-          .onChange((inputP) => {
-            this.input = inputP
-          })
-          .type(InputType.Password)
-        Text('FORGOT PASSWORD?')
-          .margin(10)
-          .fontWeight(FontWeight.Bold)
-          .decoration({
-            type: TextDecorationType.Underline,
-            color: Color.Black
-          })
-        Button({ type: ButtonType.Normal, stateEffect: true }) {
-          Text('LOG IN')
-            .textAlign(TextAlign.Start)
-            .fontStyle(FontStyle.Normal)
+          TextInput({ placeholder: $r('app.string.password_placeholder') })
+            .width('90%')
+            .margin({ top: $r('app.float.margin_medium') })
+            .onChange((inputP) => {
+              this.input = inputP
+            })
+            .type(InputType.Password)
+
+          Text($r('app.string.forgot_password'))
+            .margin($r('app.float.margin_medium'))
+            .fontSize($r('app.float.font_size_small'))
             .fontWeight(FontWeight.Bold)
-        }
-        .width('90%')
-        .height(50)
-        .backgroundColor(Color.Black)
-        .onClick(() => {
-          try {
-            this.checkCredentials(this.email === this.correctEmail && this.input === this.correctInput)
+            .decoration({
+              type: TextDecorationType.Underline,
+              color: Color.Black
+            })
 
-          } catch (error) {
-            let message = (error as BusinessError).message
-            let code = (error as BusinessError).code
+          Button({ type: ButtonType.Capsule, stateEffect: true }) {
+            Text($r('app.string.login'))
+              .fontColor($r('app.color.background_white'))
+              .fontWeight(FontWeight.Bold)
           }
-          ;
-        })
-      }.margin({ top: 20 })
+          .width('80%')
+          .height($r('app.float.button_height'))
+          .backgroundColor($r('app.color.primary_black'))
+          .margin({ top: $r('app.float.margin_medium'), bottom: $r('app.float.margin_large') })
+          .onClick(() => {
+            this.handleLogin()
+          })
+        }
+        .width('100%')
+        .alignItems(HorizontalAlign.Center)
+      }
     }
     .mode(NavigationMode.Stack)
     .hideTitleBar(true)
-    .hideBackButton(true)
     .navDestination(this.PageMap)
   }
 
-  checkCredentials(isValid: boolean) {
-    if (isValid) {
+  handleLogin() {
+    if (this.email === this.correctEmail && this.input === this.correctInput) {
       this.promptAction.showToast({
-        message: 'WELCOME',
+        message: $r('app.string.welcome'),
         duration: 2000
       });
-
       this.pathStack.pushPathByName('Passwords', null)
-
     } else {
       this.promptAction.showToast({
-        message: 'Invalid E-mail or Password',
+        message: $r('app.string.invalid_credentials'),
         duration: 2000
       });
     }

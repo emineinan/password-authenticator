@@ -1,45 +1,49 @@
-import Input from '../viewmodel/PasswordModel'
-import { ArcList, ArcListItem, ArcListAttribute, router } from '@kit.ArkUI';
+import Password from '../viewmodel/PasswordModel'
+import { ArcList, ArcListItem } from '@kit.ArkUI';
 import RandomNumberComponent from '../view/SecureRandomMock'
-import { PasswordManager } from '../viewmodel/PasswordManager';
+import { passwordViewModel } from '../viewmodel/PasswordViewModel';
 
-@Component
+@ComponentV2
 export default struct PasswordList {
-  private watchSize: string = '466px'
-  private listSize: string = '420px'
+  aboutToAppear() {
+    passwordViewModel.fetchPasswords();
+  }
 
   build() {
-    Flex({ justifyContent: FlexAlign.Center }) {
+    Column() {
       ArcList() {
-        ForEach(PasswordManager.instance().inputList, (inp: Input) => {
-          ArcListItem() {
-            Column() {
-              Title({ title: inp.account })
-
-              RandomNumberComponent()
+        Repeat(passwordViewModel.passwords)
+          .each((obj: RepeatItem<Password>) => {
+            ArcListItem() {
+              Column() {
+                Title({ title: obj.item.account })
+                RandomNumberComponent()
+              }
+              .width('100%')
             }
-          }
-        }, (inp: Input) => JSON.stringify(inp))
-      }.width(this.listSize)
-    }.width(this.watchSize)
-    .height(this.watchSize)
+          })
+          .key((item: Password) => `pwd_${item.id}`)
+      }
+      .width('100%')
+      .height('100%')
+    }
+    .width('100%')
+    .height('100%')
   }
 }
 
-@Component
+@ComponentV2
 struct Title {
-  @Prop title: string;
-  fontSize: number = 20;
-  @Consume('pathStack') pathStack: NavPathStack;
+  @Param title: string = '';
+  @Consume('pathStack') pathStack: NavPathStack = new NavPathStack();
 
   build() {
-      Text(this.title)
-        .onClick(() => {
-          this.pathStack.pushPathByName('AddPassword', null)
-        })
-        .fontSize(this.fontSize)
-        .fontWeight(FontWeight.Bold)
-        .fontStyle(FontStyle.Italic)
-        .margin({ top: 10 })
+    Text(this.title)
+      .onClick(() => {
+        this.pathStack.pushPathByName('AddPassword', null)
+      })
+      .fontSize($r('app.float.font_size_large'))
+      .fontWeight(FontWeight.Bold)
+      .margin({ top: $r('app.float.margin_medium'), bottom: $r('app.float.margin_small') })
   }
 }

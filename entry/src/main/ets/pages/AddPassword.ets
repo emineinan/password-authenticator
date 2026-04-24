@@ -1,8 +1,8 @@
-import AddPasswordComponent from '../view/AddPasswordComponent'
+import { Passwords } from './Passwords'
 
-@Component
+@ComponentV2
 export struct AddPassword {
-  @Consume('pathStack') pathStack: NavPathStack;
+  @Consume('pathStack') pathStack: NavPathStack = new NavPathStack();
 
   build() {
     NavDestination() {
@@ -11,6 +11,7 @@ export struct AddPassword {
       }
     }
     .hideTitleBar(true)
-    .hideBackButton(true)
   }
 }
+
+import AddPasswordComponent from '../view/AddPasswordComponent'
