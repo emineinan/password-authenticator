@@ -3,6 +3,70 @@
     {
       "name": "page_text_font_size",
       "value": "50fp"
+    },
+    {
+      "name": "welcome_width",
+      "value": "35%"
+    },
+    {
+      "name": "input_width",
+      "value": "80%"
+    },
+    {
+      "name": "common_margin",
+      "value": "10vp"
+    },
+    {
+      "name": "login_btn_width",
+      "value": "90%"
+    },
+    {
+      "name": "login_btn_height",
+      "value": "50vp"
+    },
+    {
+      "name": "page_margin_top",
+      "value": "20vp"
+    },
+    {
+      "name": "add_input_margin",
+      "value": "15vp"
+    },
+    {
+      "name": "add_btn_margin_bottom",
+      "value": "15vp"
+    },
+    {
+      "name": "component_padding",
+      "value": "20vp"
+    },
+    {
+      "name": "watch_size",
+      "value": "466vp"
+    },
+    {
+      "name": "list_size",
+      "value": "420vp"
+    },
+    {
+      "name": "title_font_size",
+      "value": "20fp"
+    },
+    {
+      "name": "progress_width",
+      "value": "40vp"
+    },
+    {
+      "name": "label_font_size",
+      "value": "12fp"
+    },
+    {
+      "name": "otp_font_size",
+      "value": "32fp"
+    },
+    {
+      "name": "hint_font_size",
+      "value": "10fp"
     }
   ]
 }

@@ -2,6 +2,8 @@ import { router, PromptAction } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit'
 import { AddPassword } from './AddPassword';
 import { Passwords } from './Passwords';
+import { ForgotPassword } from './ForgotPassword';
+import { Profile } from './Profile';
 
 @Entry
 @Component
@@ -20,6 +22,10 @@ struct Index {
       AddPassword()
     } else if (name === 'Passwords') {
       Passwords()
+    } else if (name === 'ForgotPassword') {
+      ForgotPassword()
+    } else if (name === 'Profile') {
+      Profile()
     }
   }
 
@@ -27,41 +33,45 @@ struct Index {
     Navigation(this.pathStack) {
       Flex({ wrap: FlexWrap.Wrap, alignItems: ItemAlign.Center, justifyContent: FlexAlign.SpaceEvenly }) {
 
-        Text('WELCOME')
-          .width('35%')
+        Text($r('app.string.welcome'))
+          .width($r('app.float.welcome_width'))
           .textAlign(TextAlign.Start)
           .fontWeight(FontWeight.Bolder)
 
-        TextInput({ placeholder: 'E-mail' })
-          .width('80%')
-          .margin(10)
+        TextInput({ placeholder: $r('app.string.email_placeholder') })
+          .width($r('app.float.input_width'))
+          .margin($r('app.float.common_margin'))
           .type(InputType.Email)
           .onChange((email) => {
             this.email = email
           })
 
-        TextInput({ placeholder: 'Password' })
-          .width('80%')
+        TextInput({ placeholder: $r('app.string.password_placeholder') })
+          .width($r('app.float.input_width'))
           .onChange((inputP) => {
             this.input = inputP
           })
           .type(InputType.Password)
-        Text('FORGOT PASSWORD?')
-          .margin(10)
+        Text($r('app.string.forgot_password'))
+          .margin($r('app.float.common_margin'))
           .fontWeight(FontWeight.Bold)
           .decoration({
             type: TextDecorationType.Underline,
-            color: Color.Black
+            color: $r('app.color.primary_black')
+          })
+          .onClick(() => {
+            this.pathStack.pushPathByName('ForgotPassword', null)
           })
         Button({ type: ButtonType.Normal, stateEffect: true }) {
-          Text('LOG IN')
+          Text($r('app.string.login_button'))
             .textAlign(TextAlign.Start)
             .fontStyle(FontStyle.Normal)
             .fontWeight(FontWeight.Bold)
+            .fontColor($r('app.color.start_window_background'))
         }
-        .width('90%')
-        .height(50)
-        .backgroundColor(Color.Black)
+        .width($r('app.float.login_btn_width'))
+        .height($r('app.float.login_btn_height'))
+        .backgroundColor($r('app.color.primary_black'))
         .onClick(() => {
           try {
             this.checkCredentials(this.email === this.correctEmail && this.input === this.correctInput)
@@ -72,7 +82,7 @@ struct Index {
           }
           ;
         })
-      }.margin({ top: 20 })
+      }.margin({ top: $r('app.float.page_margin_top') })
     }
     .mode(NavigationMode.Stack)
     .hideTitleBar(true)
@@ -83,7 +93,7 @@ struct Index {
   checkCredentials(isValid: boolean) {
     if (isValid) {
       this.promptAction.showToast({
-        message: 'WELCOME',
+        message: $r('app.string.welcome'),
         duration: 2000
       });
 
@@ -91,7 +101,7 @@ struct Index {
 
     } else {
       this.promptAction.showToast({
-        message: 'Invalid E-mail or Password',
+        message: $r('app.string.invalid_credentials'),
         duration: 2000
       });
     }
