@@ -5,11 +5,18 @@ import { PasswordManager } from '../viewmodel/PasswordManager';
 
 @Component
 export default struct PasswordList {
-  private watchSize: string = '466px'
-  private listSize: string = '420px'
+  @Consume('pathStack') pathStack: NavPathStack;
 
   build() {
-    Flex({ justifyContent: FlexAlign.Center }) {
+    Flex({ direction: FlexDirection.Column, alignItems: ItemAlign.Center }) {
+      Button($r('app.string.profile_title'))
+        .fontSize($r('app.float.hint_font_size'))
+        .backgroundColor($r('app.color.primary_black'))
+        .margin({ top: $r('app.float.common_margin') })
+        .onClick(() => {
+          this.pathStack.pushPathByName('Profile', null)
+        })
+
       ArcList() {
         ForEach(PasswordManager.instance().inputList, (inp: Input) => {
           ArcListItem() {
@@ -20,16 +27,16 @@ export default struct PasswordList {
             }
           }
         }, (inp: Input) => JSON.stringify(inp))
-      }.width(this.listSize)
-    }.width(this.watchSize)
-    .height(this.watchSize)
+      }.width($r('app.float.list_size'))
+      .layoutWeight(1)
+    }.width($r('app.float.watch_size'))
+    .height($r('app.float.watch_size'))
   }
 }
 
 @Component
 struct Title {
   @Prop title: string;
-  fontSize: number = 20;
   @Consume('pathStack') pathStack: NavPathStack;
 
   build() {
@@ -37,9 +44,9 @@ struct Title {
         .onClick(() => {
           this.pathStack.pushPathByName('AddPassword', null)
         })
-        .fontSize(this.fontSize)
+        .fontSize($r('app.float.title_font_size'))
         .fontWeight(FontWeight.Bold)
         .fontStyle(FontStyle.Italic)
-        .margin({ top: 10 })
+        .margin({ top: $r('app.float.common_margin') })
   }
 }

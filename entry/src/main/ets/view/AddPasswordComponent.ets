@@ -15,29 +15,37 @@ export default struct PasswordStack {
     }
   }
 
-  popPassword() {
-    if (PasswordManager.instance().inputList.length > 0) {
+  removePassword() {
+    if (this.newApp.trim() !== '') {
+      const index = PasswordManager.instance().inputList.findIndex(p => p.account === this.newApp.trim());
+      if (index !== -1) {
+        PasswordManager.instance().inputList.splice(index, 1);
+      }
+      this.newApp = ''
+    } else if (PasswordManager.instance().inputList.length > 0) {
       PasswordManager.instance().inputList.pop()
     }
   }
 
   build() {
     Column() {
-      TextInput({ placeholder: 'Enter account', text: this.newApp }).margin(15)
+      TextInput({ placeholder: $r('app.string.enter_account'), text: this.newApp })
+        .margin($r('app.float.add_input_margin'))
         .onChange((val: string) => this.newApp = val)
-      Button('Add').margin({ bottom: 15 }).backgroundColor(Color.Red)
+      Button($r('app.string.add_button'))
+        .margin({ bottom: $r('app.float.add_btn_margin_bottom') })
+        .backgroundColor($r('app.color.primary_red'))
         .onClick(() => {
           this.pushPassword()
           this.pathStack.pop()
-
-        }
-        )
-      Button('Remove').backgroundColor(Color.Red)
+        })
+      Button($r('app.string.remove_button'))
+        .backgroundColor($r('app.color.primary_red'))
         .onClick(() => {
-          this.popPassword()
+          this.removePassword()
           this.pathStack.pop()
         })
     }
-    .padding(20)
+    .padding($r('app.float.component_padding'))
   }
 }

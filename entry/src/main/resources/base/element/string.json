@@ -15,6 +15,78 @@
     {
       "name": "start_window_background_image_fit",
       "value": "Cover"
+    },
+    {
+      "name": "welcome",
+      "value": "WELCOME"
+    },
+    {
+      "name": "email_placeholder",
+      "value": "E-mail"
+    },
+    {
+      "name": "password_placeholder",
+      "value": "Password"
+    },
+    {
+      "name": "forgot_password",
+      "value": "FORGOT PASSWORD?"
+    },
+    {
+      "name": "login_button",
+      "value": "LOG IN"
+    },
+    {
+      "name": "invalid_credentials",
+      "value": "Invalid E-mail or Password"
+    },
+    {
+      "name": "enter_account",
+      "value": "Enter account"
+    },
+    {
+      "name": "add_button",
+      "value": "Add"
+    },
+    {
+      "name": "remove_button",
+      "value": "Remove"
+    },
+    {
+      "name": "random_number_label",
+      "value": "Your 6-digit random number:"
+    },
+    {
+      "name": "change_interval_label",
+      "value": "(It changes every 30 seconds)"
+    },
+    {
+      "name": "reset_password_label",
+      "value": "Enter your email to reset"
+    },
+    {
+      "name": "reset_button",
+      "value": "Reset Password"
+    },
+    {
+      "name": "back_button",
+      "value": "Back"
+    },
+    {
+      "name": "profile_title",
+      "value": "PROFILE"
+    },
+    {
+      "name": "account_info",
+      "value": "Account Info"
+    },
+    {
+      "name": "pet_status",
+      "value": "Pet Status"
+    },
+    {
+      "name": "pet_happy",
+      "value": "Happy"
     }
   ]
 }

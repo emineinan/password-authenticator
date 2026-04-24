@@ -33,21 +33,23 @@ export default struct RandomNumberComponent {
 
   build() {
     Column() {
-      Progress({ value: this.seconds, total: 30, type: ProgressType.Ring }).width(40)
-        .style({ enableScanEffect: true }).color(Color.Red)
-      Text('Your 6-digit random number:')
-        .fontSize(12)
-        .margin({ bottom: 10, top: 10 })
+      Progress({ value: this.seconds, total: 30, type: ProgressType.Ring })
+        .width($r('app.float.progress_width'))
+        .style({ enableScanEffect: true })
+        .color($r('app.color.primary_red'))
+      Text($r('app.string.random_number_label'))
+        .fontSize($r('app.float.label_font_size'))
+        .margin({ bottom: $r('app.float.common_margin'), top: $r('app.float.common_margin') })
 
       Text(this.randomValue)
-        .fontSize(32)
+        .fontSize($r('app.float.otp_font_size'))
         .fontWeight(FontWeight.Bold)
-        .fontColor(Color.Red)
-        .margin({ bottom: 10 })
+        .fontColor($r('app.color.primary_red'))
+        .margin({ bottom: $r('app.float.common_margin') })
 
-      Text('(It changes every 30 seconds)')
-        .fontSize(10)
-        .fontColor(Color.Grey)
-    }.padding(20)
+      Text($r('app.string.change_interval_label'))
+        .fontSize($r('app.float.hint_font_size'))
+        .fontColor($r('app.color.primary_grey'))
+    }.padding($r('app.float.component_padding'))
   }
 }

@@ -3,6 +3,18 @@
     {
       "name": "start_window_background",
       "value": "#FFFFFF"
+    },
+    {
+      "name": "primary_black",
+      "value": "#000000"
+    },
+    {
+      "name": "primary_red",
+      "value": "#FF0000"
+    },
+    {
+      "name": "primary_grey",
+      "value": "#808080"
     }
   ]
 }
